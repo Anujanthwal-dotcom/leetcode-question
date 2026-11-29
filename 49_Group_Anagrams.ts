@@ -52,7 +52,7 @@ function groupAnagrams(strs: string[]): string[][] {
         for (let c of s) {
             fr[c.charCodeAt(0) - 'a'.charCodeAt(0)]++;
         }
-        let key: string = fr.reduce((k, c) => k +'-'+ String(c), '');
+        let key: string = String.fromCharCode(...fr);
 
         let val = map.get(key) ?? ([] as string[]);
         val.push(s);
