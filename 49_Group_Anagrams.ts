@@ -45,23 +45,22 @@
 function groupAnagrams(strs: string[]): string[][] {
     let ans: string[][] = [];
     let map: Map<string, string[]> = new Map();
-    
-    for(let s of strs){
+
+    for (let s of strs) {
         //frequency count
-        let fr: number[] = Array.from({length: 26}, ()=> 0);
+        let fr: number[] = Array.from({ length: 26 }, () => 0);
 
-        for(let c of s){
-            fr[c.charCodeAt(0)-'a'.charCodeAt(0)]++;
+        for (let c of s) {
+            fr[c.charCodeAt(0) - 'a'.charCodeAt(0)]++;
         }
-
-        let key:string = fr.reduce((k, c)=>k+String(c),'');
+        let key: string = fr.reduce((k, c) => k +'-'+ String(c), '');
 
         let val = map.get(key) ?? ([] as string[]);
         val.push(s);
         map.set(key, val);
     }
 
-    for(let [key, value] of map){
+    for (let [key, value] of map) {
         ans.push(value);
     }
 
