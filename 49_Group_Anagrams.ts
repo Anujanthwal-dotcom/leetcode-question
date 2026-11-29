@@ -43,7 +43,6 @@
 // 	  * strs[i] consists of lowercase English letters.
 
 function groupAnagrams(strs: string[]): string[][] {
-    let ans: string[][] = [];
     let map: Map<string, string[]> = new Map();
 
     for (let s of strs) {
@@ -60,9 +59,5 @@ function groupAnagrams(strs: string[]): string[][] {
         map.set(key, val);
     }
 
-    for (let [key, value] of map) {
-        ans.push(value);
-    }
-
-    return ans;
+    return [...map.values()];
 };
