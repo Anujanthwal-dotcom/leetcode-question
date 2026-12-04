@@ -36,20 +36,19 @@
 
 class Solution:
     def merge(self, intervals: list[list[int]]) -> list[list[int]]:
-        res: list[list[int]] = []
-        
+        output_list = []
+
         intervals.sort(key = lambda x: x[0])
-        
-        res.append(intervals[0].copy())
 
-        for i in range(1,len(intervals)):
-            last: list[int] = res.pop()
+        previous_interval = intervals[0]
 
-            new: list[int] = intervals[i].copy()
-
-            if last[1] >= new[0]:
-                res.append([min(last[0], new[0]), max(last[1], new[1])])
+        for interval in intervals[1:]:
+            if previous_interval[1] >= interval[0]:
+                previous_interval[1] = max(interval[1], previous_interval[1])
+            
             else:
-                res.extend([last, new])
-
-        return res
+                output_list.append(previous_interval)
+                previous_interval = interval
+        
+        output_list.append(previous_interval)
+        return output_list
