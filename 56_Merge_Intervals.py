@@ -42,7 +42,7 @@ class Solution:
         
         res.append(intervals[0].copy())
 
-        for i in range(1,len(intervals)-1):
+        for i in range(1,len(intervals)):
             last: list[int] = res.pop()
 
             new: list[int] = intervals[i].copy()
