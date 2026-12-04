@@ -47,7 +47,7 @@ class Solution:
 
             new: list[int] = intervals[i].copy()
 
-            if last[1] >= new[1]:
+            if last[1] >= new[0]:
                 res.append([min(last[0], new[0]), max(last[1], new[1])])
             else:
                 res.extend([last, new])
