@@ -48,7 +48,9 @@ from collections import defaultdict, deque
 
 class Solution:
     def validPath(self, n: int, edges: list[list[int]], source: int, destination: int) -> bool:
+        
         graph: defaultdict[int, list[int]] = defaultdict(list)
+        
         for u, v in edges:
             graph[u].append(v)
             graph[v].append(u)
@@ -66,11 +68,10 @@ class Solution:
             if front == destination:
                 return True
 
-            visited[front] = True
-
             for u in graph[front]:
                 if visited[u] == False:
                     queue.append(u)
+                    visited[u] = True
             
 
         return False
