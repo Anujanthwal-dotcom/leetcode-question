@@ -69,7 +69,7 @@ class Solution:
                 return True
 
             for u in graph[front]:
-                if visited[u] == False:
+                if not visited[u]:
                     queue.append(u)
                     visited[u] = True
             
