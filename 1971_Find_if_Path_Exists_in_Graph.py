@@ -44,30 +44,36 @@
 #
 # 	  * There are no self edges.
 
-from collections import defaultdict
+from collections import defaultdict, deque
 
 class Solution:
-    def dfs(self, graph: defaultdict[int, list[int]], visited: list[bool], source: int , destination: int)-> bool:
-        if visited[source]:
-            return False
-        if source == destination:
-            return True
-        
-        visited[source] = True
-
-        for x in graph[source]:
-            if self.dfs(graph,visited, x, destination) == True:
-                return True
-        
-        return False
-    
-
     def validPath(self, n: int, edges: list[list[int]], source: int, destination: int) -> bool:
         graph: defaultdict[int, list[int]] = defaultdict(list)
-        visited: list[bool] = [False]*n
         for u, v in edges:
             graph[u].append(v)
             graph[v].append(u)
         
-        return self.dfs(graph, visited, source, destination)
+        
+        # breadth first search
+        visited: list[bool] = [False]*n
+        queue: deque[int] = deque()
+
+        queue.append(source)
+
+        while queue:
+            front:int = queue.popleft()
+
+            if front == destination:
+                return True
+
+            visited[front] = True
+
+            for u in graph[front]:
+                if visited[u] == False:
+                    queue.append(u)
+            
+
+        return False
+
+
 
