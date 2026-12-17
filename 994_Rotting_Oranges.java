@@ -57,16 +57,19 @@ class Solution {
 
         ArrayDeque<int[]> q = new ArrayDeque<>();
 
+        int fresh = 0;
         for(int i = 0;i<m;i++){
             for(int j = 0;j<n;j++){
                 if(grid[i][j] == 2){
                     q.addLast(new int[]{i,j});
+                } else if(grid[i][j] == 1) {
+                    fresh++;
                 }
             }
         } 
 
         int minutes = 0;
-
+        int made = 0;
         while(!q.isEmpty()){
             int size = q.size();
 
@@ -80,12 +83,17 @@ class Solution {
                     int ny = y + d[1];
 
                     if(nx>=0 && nx<m && ny>=0 && ny<n && grid[nx][ny] == 1){
+                        made++;
                         grid[nx][ny] = 2;
                         q.addLast(new int[]{nx,ny});
                     }
                 }
             }
             minutes++;
+        }
+
+        if(made != fresh){
+            return -1;
         }
 
         return minutes;
