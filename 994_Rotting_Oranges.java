@@ -96,6 +96,6 @@ class Solution {
             return -1;
         }
 
-        return minutes;
+        return minutes-1;
     }
 }
