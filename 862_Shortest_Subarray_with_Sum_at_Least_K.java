@@ -41,7 +41,7 @@ class Solution {
         //sum with their maximum length
         TreeMap<Integer, Integer> map = new TreeMap<>();
 
-        int smallest = 0;
+        int smallest = Integer.MAX_VALUE;
 
         if(nums[0] >= k){
             smallest = 1;
