@@ -40,9 +40,10 @@ class Solution {
 
         //sum with their maximum length
         TreeMap<Integer, Integer> map = new TreeMap<>();
-
+        map.put(0,0);
         int smallest = Integer.MAX_VALUE;
-
+        boolean happened = false;
+        
         if(nums[0] >= k){
             smallest = 1;
         }
@@ -58,6 +59,10 @@ class Solution {
             }
             smallest = Math.min(i - (mxLen-1), smallest);
             map.put( sum[i], i+1);
+        }
+
+        if(!happened){
+            return -1;
         }
 
         return smallest;
