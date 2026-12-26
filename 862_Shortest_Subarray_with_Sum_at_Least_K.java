@@ -35,28 +35,26 @@ class Solution {
     public int shortestSubarray(int[] nums, int k) {
         int n = nums.length;
         long[] sum = new long[n];
-
+        
         sum[0] = nums[0];
-        for(int i = 1; i < n; i++)
-            sum[i] = sum[i-1] + nums[i];
+        for(int i = 1;i<n;i++) sum[i] = sum[i-1]+nums[i];
 
+        //sum with their maximum length
         TreeMap<Long, Integer> map = new TreeMap<>();
-        map.put(0L, 0);
-
+        map.put(0l,0);
         int smallest = Integer.MAX_VALUE;
 
-        for(int i = 0; i < n; i++) {
-            long com = sum[i] - k;
-
-            int mxLen = 0;
-
-            for(var entry : map.headMap(com, true).entrySet()) {
+        for(int i = 0;i<n;i++){
+            long com = sum[i] - (long)k;
+            int mxLen = -1;
+            
+            //find the sums <= com and max length....
+            for(var entry: map.headMap(com, true).entrySet()){
                 mxLen = Math.max(mxLen, entry.getValue());
             }
-
-            smallest = Math.min(i + 1 - mxLen, smallest);
-
-            map.put(sum[i], i + 1);
+            if(mxLen != -1)
+                smallest = Math.min(i+1 - mxLen, smallest);
+            map.put( sum[i], i+1);
         }
 
         return smallest == Integer.MAX_VALUE ? -1 : smallest;
