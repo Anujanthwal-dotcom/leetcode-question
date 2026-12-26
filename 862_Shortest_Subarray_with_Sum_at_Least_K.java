@@ -43,7 +43,6 @@ class Solution {
         TreeMap<Integer, Integer> map = new TreeMap<>();
         map.put(0,0);
         int smallest = Integer.MAX_VALUE;
-        boolean happened = false;
         
         if(nums[0] >= k){
             smallest = 1;
@@ -57,14 +56,10 @@ class Solution {
             for(var entry: map.headMap(com, true).entrySet()){
                 mxLen = Math.max(mxLen, entry.getValue());
             }
-            smallest = Math.min(i - (mxLen-1), smallest);
+            smallest = Math.min(i+1 - mxLen, smallest);
             map.put( sum[i], i+1);
         }
 
-        if(!happened){
-            return -1;
-        }
-
-        return smallest;
+        return smallest == Integer.MAX_VALUE ? -1 : smallest;
     }
 }
