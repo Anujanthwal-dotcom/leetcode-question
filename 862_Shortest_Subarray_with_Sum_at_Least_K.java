@@ -39,24 +39,18 @@ class Solution {
         sum[0] = nums[0];
         for(int i = 1;i<n;i++) sum[i] = sum[i-1]+nums[i];
 
-        //sum with their maximum length
-        TreeMap<Long, Integer> map = new TreeMap<>();
-        map.put(0l,0);
-        int smallest = Integer.MAX_VALUE;
-
+        ArrayDeque<Integer> d = new ArrayDeque<>();
+        int smallest = n+1;
         for(int i = 0;i<n;i++){
-            long com = sum[i] - (long)k;
-            int mxLen = -1;
-            
-            //find the sums <= com and max length....
-            for(var entry: map.headMap(com, true).entrySet()){
-                mxLen = Math.max(mxLen, entry.getValue());
+            while(d.size() > 0 && sum[i] - sum[d.getFirst()] >= k){
+                smallest = Math.min(smallest, i - d.pollFirst());
             }
-            if(mxLen != -1)
-                smallest = Math.min(i+1 - mxLen, smallest);
-            map.put( sum[i], i+1);
+            while(d.size() > 0 && sum[i] <= sum[d.getLast()]){
+                d.pollLast();
+            }
+            d.addLast(i);
         }
 
-        return smallest == Integer.MAX_VALUE ? -1 : smallest;
+        return smallest <=n ? smallest: -1;
     }
 }
