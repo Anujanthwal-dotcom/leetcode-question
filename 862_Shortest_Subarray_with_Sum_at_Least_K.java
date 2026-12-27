@@ -34,14 +34,16 @@
 class Solution {
     public int shortestSubarray(int[] nums, int k) {
         int n = nums.length;
-        long[] sum = new long[n];
+        long[] sum = new long[n+1];
         
         sum[0] = nums[0];
-        for(int i = 1;i<n;i++) sum[i] = sum[i-1]+nums[i];
+        for(int i = 0;i<n;i++) sum[i+1] = sum[i]+nums[i];
 
         ArrayDeque<Integer> d = new ArrayDeque<>();
+
         int smallest = n+1;
-        for(int i = 0;i<n;i++){
+        
+        for(int i = 0;i<n+1;i++){
             while(d.size() > 0 && sum[i] - sum[d.getFirst()] >= k){
                 smallest = Math.min(smallest, i - d.pollFirst());
             }
