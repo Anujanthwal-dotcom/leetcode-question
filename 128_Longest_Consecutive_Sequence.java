@@ -45,7 +45,9 @@ class Solution {
 
             if(set.contains(num-1)) {
                 map.put(num, num-1);
-            } else if(set.contains(num+1)){
+            }
+            
+            if(set.contains(num+1)){
                 map.put(num, num+1);
             }
         }
