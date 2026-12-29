@@ -52,7 +52,7 @@ class Solution {
             }
         }
 
-        int maxLen = 0;
+        int maxLen = nums.length == 0 ? 0: 1;
 
         HashSet<Integer> s = new HashSet<>();
         
