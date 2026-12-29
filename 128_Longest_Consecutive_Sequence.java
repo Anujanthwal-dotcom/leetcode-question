@@ -61,7 +61,7 @@ class Solution {
             s.add(value);
             System.out.println(key+" "+value);
 
-            while(map.containsKey(value) && !s.contains(value)){
+            while(map.containsKey(value) && !s.contains(map.get(value))){
                 value = map.get(value);
                 s.add(value);
             }
