@@ -43,9 +43,9 @@ class Solution {
         for(int i = 0;i<nums.length;i++){
             int num = nums[i];
 
-            if(set.contains(num-1) && !map.containsKey(num-1)) {
+            if(set.contains(num-1)) {
                 map.put(num, num-1);
-            } else if(set.contains(num+1) && !map.containsKey(num+1)){
+            } else if(set.contains(num+1)){
                 map.put(num, num+1);
             }
         }
@@ -59,7 +59,7 @@ class Solution {
             s.add(value);
             System.out.println(key+" "+value);
 
-            while(map.containsKey(value)){
+            while(map.containsKey(value) && !s.contains(value)){
                 value = map.get(value);
                 s.add(value);
             }
