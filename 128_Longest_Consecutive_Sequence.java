@@ -59,8 +59,7 @@ class Solution {
             int value = map.get(key);
             s.add(value);
 
-            while(map.containsKey(value) && !s.contains(value)){
-                s.add(value);
+            while(map.containsKey(value)){
                 value = map.get(value);
                 s.add(value);
             }
