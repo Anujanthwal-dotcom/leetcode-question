@@ -52,10 +52,13 @@ class Solution {
             }
         }
 
-        int maxLen = 1;
+        int maxLen = 0;
 
+        HashSet<Integer> s = new HashSet<>();
+        
         for(int key: map.keySet()){
-            HashSet<Integer> s = new HashSet<>();
+            if(s.contains(key)) continue;
+            else s.clear();
             s.add(key);
             int value = map.get(key);
             s.add(value);
