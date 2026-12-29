@@ -54,10 +54,10 @@ class Solution {
 
         for(int key: map.keySet()){
             HashSet<Integer> s = new HashSet<>();
-            System.out.println(key);
             s.add(key);
             int value = map.get(key);
             s.add(value);
+            System.out.println(key+" "+value);
 
             while(map.containsKey(value)){
                 value = map.get(value);
