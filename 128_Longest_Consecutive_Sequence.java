@@ -36,42 +36,20 @@ class Solution {
     public int longestConsecutive(int[] nums) {
         HashSet<Integer> set = new HashSet<>();
 
-        for(int num: nums) set.add(num);
+        for(int n: nums) set.add(n);
+        int maxLen = 0;
 
-        HashMap<Integer, Integer> map = new HashMap<>();
+        for(int v: set){
+            int t = v;
+            int mx = 1;
 
-        for(int i = 0;i<nums.length;i++){
-            int num = nums[i];
-
-            if(set.contains(num-1)) {
-                map.put(num, num-1);
+            while(set.contains(t+1)){
+                mx++;
+                t++;
             }
-            
-            if(set.contains(num+1)){
-                map.put(num, num+1);
-            }
+
+            maxLen = Math.max(maxLen, mx);
         }
-
-        int maxLen = nums.length == 0 ? 0: 1;
-
-        HashSet<Integer> s = new HashSet<>();
-        
-        for(int key: map.keySet()){
-            if(s.contains(key)) continue;
-            else s.clear();
-            s.add(key);
-            int value = map.get(key);
-            s.add(value);
-            System.out.println(key+" "+value);
-
-            while(map.containsKey(value) && !s.contains(map.get(value))){
-                value = map.get(value);
-                s.add(value);
-            }
-
-            maxLen = Math.max(maxLen, s.size());
-        }
-
         return maxLen;
     }
 }
