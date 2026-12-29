@@ -38,14 +38,18 @@ class Solution {
 
         for(int n: nums) set.add(n);
         int maxLen = 0;
+        
+        HashSet<Integer> con = new HashSet<>();
 
         for(int v: set){
+            if(con.contains(v)) continue;
             int t = v;
             int mx = 1;
-
+            con.add(t);
             while(set.contains(t+1)){
                 mx++;
                 t++;
+                con.add(t);
             }
 
             maxLen = Math.max(maxLen, mx);
