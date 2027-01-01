@@ -56,27 +56,22 @@ class Solution {
         int[] result = new int[n];
 
         for(int i = 0;i<n;i++){
-            int ans = -1;
+            int ans = Integer.MAX_VALUE;
             
             for(int s = temperatures[i]+1;s<=maxVal;s++){
-                boolean found = false;
                 
                 if(map.containsKey(s)){
                     for(int index: map.get(s)){
                         if(index > i) {
-                            ans = index;
-                            found = true;
+                            ans = Math.min(ans, index);
                             break;
                         }
                     }
                 }
                 
-                if(found){
-                    break;
-                }
             }
 
-            if(ans != -1) {
+            if(ans != Integer.MAX_VALUE) {
                 result[i] = ans-i;
             }
         }
