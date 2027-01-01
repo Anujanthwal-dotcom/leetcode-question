@@ -27,55 +27,18 @@
 //
 // 	  * 30 <= temperatures[i] <= 100
 
-//arrays arraylist arraydeque priorty queues hashmap, hashset treemap treeset
-
 class Solution {
-    public int[] dailyTemperatures(int[] temperatures) {
-        int n = temperatures.length;
-        int maxVal = 0;
+    public int[] dailyTemperatures(int[] temps) {
+        int[] results = new int[temps.length];
+        ArrayDeque<Integer> stack = new ArrayDeque<>();
 
-        for(int i : temperatures) maxVal = Math.max(maxVal, i);
-
-        //hashmap for value-index storage
-
-        HashMap<Integer, List<Integer>> map = new HashMap<>();
-
-        for(int i = 0;i<n;i++){
-            int val = temperatures[i];
-
-            if(map.containsKey(val)){
-                map.get(val).add(i);
-            } else{
-                map.put(val, new ArrayList<Integer>());
-                map.get(val).add(i);
+        for(int i = 0;i<temps.length;i++){
+            while( !stack.isEmpty() && temps[stack.peekFirst()] < temps[i] ) {
+                results[stack.peekFirst()] = i - stack.pollFirst();
             }
+            stack.offerFirst(i);
         }
 
-        //binary search to find which value is best closest to the ith value
-
-        int[] result = new int[n];
-
-        for(int i = 0;i<n;i++){
-            int ans = Integer.MAX_VALUE;
-            
-            for(int s = temperatures[i]+1;s<=maxVal;s++){
-                
-                if(map.containsKey(s)){
-                    for(int index: map.get(s)){
-                        if(index > i) {
-                            ans = Math.min(ans, index);
-                            break;
-                        }
-                    }
-                }
-                
-            }
-
-            if(ans != Integer.MAX_VALUE) {
-                result[i] = ans-i;
-            }
-        }
-
-        return result;
+        return results;
     }
 }
