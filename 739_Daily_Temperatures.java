@@ -77,7 +77,7 @@ class Solution {
             }
 
             if(ans != -1) {
-                result[i] = ans;
+                result[i] = ans-i;
             }
         }
 
